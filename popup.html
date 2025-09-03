@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PhantomPresence</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <!-- Header -->
+    <div class="head">
+      <div class="logo">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M12 3L18 12L12 21L6 12L12 3Z" fill="currentColor"/>
+        </svg>
+      </div>
+      <div>
+        <div class="title">PhantomPresence</div>
+        <div class="subtitle">Auto-messaging for online classes</div>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="auto">Auto</button>
+      <button class="tab-btn" data-tab="scheduler">Schedule</button>
+      <button class="tab-btn" data-tab="test">Test</button>
+    </div>
+
+    <!-- Tab Contents -->
+    <div class="container">
+      <!-- Auto Messenger Tab -->
+      <div class="tab-content active" id="auto">
+        <div class="row">
+          <div class="toggle-wrap">
+            <label class="toggle">
+              <input type="checkbox" id="autoToggle">
+              <span class="toggle-slider"></span>
+            </label>
+            <div>
+              <div class="toggle-label">Auto Messenger</div>
+              <div class="small muted">Send messages automatically</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <label class="label">Interval</label>
+          <select id="intervalSelect" class="select">
+            <option value="3-5">3–5 minutes</option>
+            <option value="5-10" selected>5–10 minutes</option>
+            <option value="10-15">10–15 minutes</option>
+            <option value="15-20">15–20 minutes</option>
+          </select>
+        </div>
+
+        <div class="row">
+          <label class="label">Messages</label>
+          <ul class="list" id="messageList">
+            <li>
+              <span>Yes Sir</span>
+              <button class="icon-btn remove-msg" data-msg="Yes Sir">×</button>
+            </li>
+            <li>
+              <span>Ok Sir</span>
+              <button class="icon-btn remove-msg" data-msg="Ok Sir">×</button>
+            </li>
+            <li>
+              <span>Clear Sir</span>
+              <button class="icon-btn remove-msg" data-msg="Clear Sir">×</button>
+            </li>
+            <li>
+              <span>Understood</span>
+              <button class="icon-btn remove-msg" data-msg="Understood">×</button>
+            </li>
+          </ul>
+          
+          <div class="add-row">
+            <input type="text" id="newMessage" placeholder="Add new message">
+            <button class="icon-btn" id="addMessage">+</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Scheduler Tab -->
+      <div class="tab-content" id="scheduler">
+        <div class="row">
+          <div class="toggle-wrap">
+            <label class="toggle">
+              <input type="checkbox" id="schedulerToggle">
+              <span class="toggle-slider"></span>
+            </label>
+            <div>
+              <div class="toggle-label">Message Scheduler</div>
+              <div class="small muted">Schedule messages for specific times</div>
+            </div>
+          </div>
+        </div>
+
+        <div class="row">
+          <label class="label">Message</label>
+          <input type="text" id="scheduleMessage" placeholder="Enter your message">
+        </div>
+
+        <div class="row">
+          <label class="label">Time</label>
+          <input type="time" id="scheduleTime">
+        </div>
+
+        <div class="row">
+          <button class="btn big" id="scheduleBtn">Schedule Message</button>
+        </div>
+
+        <div class="row">
+          <label class="label">Scheduled Messages</label>
+          <ul class="list" id="scheduleList"></ul>
+        </div>
+      </div>
+
+      <!-- Test Now Tab -->
+      <div class="tab-content" id="test">
+        <div class="row center">
+          <h3 style="color: var(--accent1); margin: 0;">Test Message Injection</h3>
+          <p class="muted small">Verify that the extension can inject messages into the chat</p>
+        </div>
+
+        <div class="row">
+          <button class="btn big" id="testNow">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" style="margin-right: 8px;">
+              <path d="M8 5V19L19 12L8 5Z" fill="currentColor"/>
+            </svg>
+            Send "Yes Sir"
+          </button>
+        </div>
+
+        <div class="row">
+          <button class="btn alt" id="testCustom">Test Custom Message</button>
+          <input type="text" id="customTestMessage" placeholder="Enter test message" style="margin-top: 8px;">
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <div class="foot">Made with 💗 by VK</div>
+  </div>
+
+  <script src="popup.js"></script>
+</body>
+</html>
